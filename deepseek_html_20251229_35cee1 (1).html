@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desculpas em Poesia - Um Diário Noturno</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Dancing+Script:wght@400;700&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cor-fundo: #0f0f0f;
+            --cor-papel: #1a1a1a;
+            --cor-papel-textura: #1a1a1a;
+            --cor-texto: #e0e0e0;
+            --cor-texto-suave: #b0b0b0;
+            --cor-destaque: #8b4513;
+            --cor-destaque-suave: #a5672f;
+            --cor-borda: #333333;
+            --cor-cafe: #5d4037;
+            --cor-citacao: #8b7355;
+            --cor-mancha: rgba(93, 64, 55, 0.15);
+            --cor-sombra: rgba(0, 0, 0, 0.5);
+            --cor-hover: rgba(255, 255, 255, 0.05);
+            --fonte-manuscrita: 'Caveat', cursive;
+            --fonte-titulo: 'Dancing Script', cursive;
+            --fonte-rabisco: 'Shadows Into Light', cursive;
+        }
+
+        body {
+            font-family: var(--fonte-manuscrita);
+            background-color: var(--cor-fundo);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(139, 115, 85, 0.03) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(93, 64, 55, 0.03) 0%, transparent 20%),
+                linear-gradient(to bottom, transparent 95%, rgba(139, 115, 85, 0.02) 100%);
+            color: var(--cor-texto);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            padding: 20px;
+            transition: background-color 0.5s ease;
+        }
+
+        /* Toggle de tema */
+        .tema-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--cor-papel);
+            border: 1px solid var(--cor-borda);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            z-index: 1001;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px var(--cor-sombra);
+        }
+
+        .tema-toggle:hover {
+            opacity: 1;
+            transform: scale(1.1);
+            border-color: var(--cor-destaque);
+        }
+
+        /* Caderno Container */
+        .caderno {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--cor-papel);
+            background-image: 
+                linear-gradient(to right, var(--cor-borda) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--cor-borda) 1px, transparent 1px);
+            background-size: 30px 30px;
+            box-shadow: 
+                0 0 60px var(--cor-sombra),
+                0 0 0 1px rgba(139, 115, 85, 0.1),
+                inset 0 0 100px rgba(0, 0, 0, 0.3);
+            position: relative;
+            padding: 60px 50px;
+            border-radius: 4px;
+            min-height: 90vh;
+            transform: rotate(0.3deg);
+            animation: aparecer 1.5s ease-out;
+            border: 1px solid var(--cor-borda);
+        }
+
+        /* Textura de papel sobreposta */
+        .caderno::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23555555' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        /* Linhas do caderno */
+        .caderno::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 70px;
+            right: 0;
+            bottom: 0;
+            width: 1px;
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent,
+                transparent 24px,
+                rgba(139, 115, 85, 0.15) 24px,
+                rgba(139, 115, 85, 0.15) 25px
+            );
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        /* Furos do caderno */
+        .furos-caderno {
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .furo {
+            width: 12px;
+            height: 12px;
+            background: radial-gradient(circle at 30% 30%, #444 0%, #222 70%);
+            border-radius: 50%;
+            box-shadow: 
+                inset 0 0 8px rgba(0, 0, 0, 0.8),
+                0 1px 2px rgba(255, 255, 255, 0.1);
+            border: 1px solid #333;
+        }
+
+        /* Elementos das páginas */
+        .pagina {
+            display: none;
+            animation: entradaPagina 0.8s ease-out;
+            position: relative;
+            padding: 20px 40px;
+            z-index: 2;
+        }
+
+        .pagina.ativa {
+            display: block;
+        }
+
+        .data {
+            font-family: var(--fonte-rabisco);
+            color: var(--cor-citacao);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+            opacity: 0.7;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .titulo-pagina {
+            font-family: var(--fonte-titulo);
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+            color: var(--cor-texto);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .titulo-pagina::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--cor-destaque), transparent);
+            opacity: 0.5;
+        }
+
+        .conteudo {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            white-space: pre-line;
+            letter-spacing: 0.3px;
+            color: var(--cor-texto-suave);
+            text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
+        }
+
+        .citacao {
+            font-style: italic;
+            padding: 20px 30px;
+            margin: 30px 0;
+            border-left: 3px solid var(--cor-destaque);
+            background-color: rgba(139, 115, 85, 0.08);
+            font-family: var(--fonte-rabisco);
+            font-size: 1.3rem;
+            opacity: 0.9;
+            color: var(--cor-citacao);
+            border-radius: 0 4px 4px 0;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .nome-erica {
+            color: var(--cor-destaque-suave);
+            font-weight: bold;
+            text-shadow: 
+                1px 1px 2px rgba(0, 0, 0, 0.8),
+                0 0 8px rgba(139, 115, 85, 0.3);
+            font-size: 1.1em;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nome-erica::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(to right, var(--cor-destaque), transparent);
+            opacity: 0.5;
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .nome-erica:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* Elementos decorativos */
+        .mancha-cafe {
+            position: absolute;
+            width: 120px;
+            height: 100px;
+            background: radial-gradient(circle, var(--cor-mancha) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0.4;
+            pointer-events: none;
+            filter: blur(2px);
+        }
+
+        .mancha-cafe.pagina1 {
+            top: 15%;
+            right: 10%;
+            transform: rotate(45deg);
+        }
+
+        .dobra-pagina {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, transparent 50%, rgba(139, 115, 85, 0.1) 50%);
+            transform: rotate(45deg);
+            opacity: 0.3;
+            filter: blur(1px);
+        }
+
+        .rabisco {
+            position: absolute;
+            font-family: var(--fonte-rabisco);
+            color: var(--cor-citacao);
+            font-size: 0.9rem;
+            transform: rotate(-5deg);
+            opacity: 0.5;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Controles de navegação */
+        .controles {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px dashed var(--cor-borda);
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-pagina {
+            font-family: var(--fonte-manuscrita);
+            background: rgba(139, 115, 85, 0.1);
+            border: 1px solid var(--cor-borda);
+            color: var(--cor-texto-suave);
+            padding: 8px 25px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            opacity: 0.8;
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-pagina:hover:not(:disabled) {
+            opacity: 1;
+            background-color: rgba(139, 115, 85, 0.2);
+            transform: translateY(-2px);
+            border-color: var(--cor-destaque);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-pagina:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Indicador de página */
+        .indicador-pagina {
+            text-align: center;
+            font-family: var(--fonte-rabisco);
+            color: var(--cor-citacao);
+            font-size: 1rem;
+            margin-top: 10px;
+            opacity: 0.7;
+        }
+
+        /* Menu lateral */
+        .menu-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background-color: var(--cor-papel);
+            border: 1px solid var(--cor-borda);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            z-index: 1000;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px var(--cor-sombra);
+        }
+
+        .menu-toggle:hover {
+            opacity: 1;
+            transform: scale(1.1);
+            border-color: var(--cor-destaque);
+        }
+
+        .menu-lateral {
+            position: fixed;
+            top: 0;
+            left: -320px;
+            width: 300px;
+            height: 100vh;
+            background-color: var(--cor-papel);
+            padding: 80px 25px 20px;
+            box-shadow: 5px 0 25px rgba(0, 0, 0, 0.7);
+            z-index: 999;
+            transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+            border-right: 1px solid var(--cor-borda);
+            backdrop-filter: blur(10px);
+            background: rgba(26, 26, 26, 0.95);
+        }
+
+        .menu-lateral.aberto {
+            left: 0;
+        }
+
+        .menu-lateral h3 {
+            font-family: var(--fonte-titulo);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--cor-destaque);
+            text-align: center;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .indice {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .indice li {
+            margin: 12px 0;
+            padding: 10px 15px;
+            border-left: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: var(--fonte-manuscrita);
+            font-size: 1.2rem;
+            color: var(--cor-texto-suave);
+            border-radius: 0 4px 4px 0;
+        }
+
+        .indice li:hover {
+            border-left-color: var(--cor-destaque);
+            background-color: var(--cor-hover);
+            padding-left: 20px;
+            color: var(--cor-texto);
+        }
+
+        .indice li.ativo {
+            border-left-color: var(--cor-destaque);
+            background-color: rgba(139, 115, 85, 0.1);
+            color: var(--cor-texto);
+            font-weight: bold;
+        }
+
+        .sobre-lugar {
+            font-family: var(--fonte-rabisco);
+            font-size: 0.9rem;
+            color: var(--cor-citacao);
+            opacity: 0.7;
+            line-height: 1.4;
+            border-top: 1px dashed var(--cor-borda);
+            padding-top: 20px;
+        }
+
+        /* Animações */
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(20px) rotate(0.3deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotate(0.3deg);
+            }
+        }
+
+        @keyframes entradaPagina {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes piscar {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        @keyframes brilho {
+            0%, 100% { text-shadow: 0 0 5px rgba(139, 115, 85, 0.3); }
+            50% { text-shadow: 0 0 10px rgba(139, 115, 85, 0.6); }
+        }
+
+        /* Estrelas no fundo */
+        .estrelas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .estrela {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: cintilar 3s infinite;
+        }
+
+        @keyframes cintilar {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Efeitos especiais */
+        .texto-destaque {
+            animation: brilho 4s infinite;
+            color: var(--cor-destaque-suave);
+            font-weight: bold;
+        }
+
+        .coracao-rabiscado {
+            display: inline-block;
+            font-size: 1.8rem;
+            transform: rotate(15deg);
+            animation: pulsar 3s infinite;
+            color: var(--cor-destaque);
+            filter: drop-shadow(0 0 3px rgba(139, 115, 85, 0.5));
+        }
+
+        @keyframes pulsar {
+            0%, 100% { 
+                transform: rotate(15deg) scale(1); 
+                opacity: 0.8;
+            }
+            50% { 
+                transform: rotate(15deg) scale(1.2); 
+                opacity: 1;
+            }
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--cor-fundo);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--cor-borda);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--cor-destaque);
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .caderno {
+                padding: 40px 20px 40px 40px;
+            }
+            
+            .caderno::after {
+                left: 40px;
+            }
+            
+            .furos-caderno {
+                left: 15px;
+                width: 25px;
+            }
+            
+            .furo {
+                width: 8px;
+                height: 8px;
+            }
+            
+            .pagina {
+                padding: 15px 20px;
+            }
+            
+            .titulo-pagina {
+                font-size: 2rem;
+            }
+            
+            .conteudo {
+                font-size: 1.3rem;
+            }
+            
+            .menu-toggle {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+                top: 10px;
+                left: 10px;
+            }
+            
+            .tema-toggle {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+                top: 10px;
+                right: 10px;
+            }
+            
+            .menu-lateral {
+                width: 85vw;
+                left: -85vw;
+            }
+            
+            .menu-lateral.aberto {
+                left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Estrelas de fundo -->
+    <div class="estrelas" id="estrelas"></div>
+
+    <!-- Toggle de tema -->
+    <div class="tema-toggle" id="temaToggle" title="Alternar para modo claro">
+        🌙
+    </div>
+
+    <!-- Menu Toggle -->
+    <div class="menu-toggle" id="menuToggle">
+        📓
+    </div>
+
+    <!-- Menu Lateral -->
+    <nav class="menu-lateral" id="menuLateral">
+        <h3>Índice das Madrugadas</h3>
+        <ul class="indice" id="indice">
+            <!-- Será preenchido via JavaScript -->
+        </ul>
+        
+        <div class="sobre-lugar">
+            <p>Um site feito com HTML, CSS, um pouco de JavaScript para virar páginas, e muito sentimento humano.</p>
+            <p>Não há anúncios, não há analytics. Só palavras em pixels que doem de verdade.</p>
+            <p>Para <span class="nome-erica">Erica</span>.</p>
+        </div>
+    </nav>
+
+    <!-- Caderno Principal -->
+    <main class="caderno">
+        <!-- Furos do caderno -->
+        <div class="furos-caderno">
+            <div class="furo"></div>
+            <div class="furo"></div>
+            <div class="furo"></div>
+            <div class="furo"></div>
+            <div class="furo"></div>
+        </div>
+
+        <!-- Página 1 -->
+        <div class="pagina ativa" id="pagina1">
+            <div class="mancha-cafe pagina1"></div>
+            
+            <div class="rabisco" style="top: 10%; left: 5%;">
+                Isto não é um livro.<br>
+                É um canto desarrumado...
+            </div>
+            
+            <div class="data">Quarta-feira, 3h17</div>
+            
+            <div class="conteudo">
+<span class="nome-erica">Erica</span>,
+
+Não sei se você vai ler isso.
+Talvez nunca leia.
+Mas eu preciso escrever como preciso respirar agora—aos poucos, com algum ruído no peito.
+
+Este não é um site bonito ou perfeito.
+É um lugar torto.
+Um canto da internet que virou meu caderno de madrugada.
+
+Porque as palavras no papel físico doíam demais para serem vistas.
+Aqui, na luz azul da tela, elas parecem um pouco mais coragem.
+
+<span class="texto-destaque">Eu sempre volto.</span>
+            </div>
+            
+            <div class="dobra-pagina"></div>
+        </div>
+
+        <!-- Página 2 -->
+        <div class="pagina" id="pagina2">
+            <div class="data">Algum dia depois</div>
+            
+            <div class="conteudo">
+Hoje passei na frente do cinema.
+A fila estava grande.
+E do nada veio a memória da tua mão soltando a minha—não, <strong>eu</strong> soltando a <strong>tua</strong>—porque tinha vergonha de que alguém da escola visse.
+
+Que menino idiota.
+
+<div class="citacao">
+"<span class="texto-destaque">Não vou dizer qual é o meu nome.</span>"
+</div>
+
+Naquele dia, eu não tinha nome.
+Era só um monte de medo e orgulho misturado.
+E você era só você: inteira, esperando um gesto simples que eu não tive coragem de dar.
+
+Desculpa por cada vez que minha imaturidade falou mais alto que meu cuidado.
+            </div>
+            
+            <div class="rabisco" style="bottom: 20%; right: 10%;">
+                (arrependimento é um filme<br>
+                que não para de passar)
+            </div>
+        </div>
+
+        <!-- Página 3 -->
+        <div class="pagina" id="pagina3">
+            <div class="data">Outra madrugada</div>
+            
+            <div class="conteudo">
+Você desenhava monstros fofos nos guardanapos do café.
+Dizia que o mundo precisa de mais criaturas estranhas e menos pessoas padrão.
+
+<div class="citacao">
+"<span class="texto-destaque">Seja você mesmo. Seja único. Seja um monstro.</span>"
+</div>
+
+Eu olhava pra você e via alguém tão completa na sua singularidade.
+E eu, tentando me encaixar em tudo, me tornei a coisa mais assustadora: vazio.
+
+Aprendi tarde demais que ser monstro é ser verdadeiro.
+E que minha maior monstruosidade foi tentar fazer você ser menos <strong>você</strong> para caber no meu mundo pequeno.
+
+Eu não merecia tua autenticidade.
+Mas a vi. E foi a coisa mais linda que já testemunhei <span class="coracao-rabiscado">♡</span>.
+            </div>
+        </div>
+
+        <!-- Página 4 -->
+        <div class="pagina" id="pagina4">
+            <div style="background-color: rgba(0,0,0,0.1); padding: 20px; border-radius: 5px; margin-bottom: 30px;">
+                <div class="data" style="color: var(--cor-citacao); text-align: center;">São sempre às 3 da manhã</div>
+            </div>
+            
+            <div class="conteudo">
+São sempre às 3 da manhã.
+O horário oficial da culpa.
+
+<div class="citacao" style="background-color: rgba(0,0,0,0.2); border-left-color: var(--cor-citacao);">
+"<span class="texto-destaque">Eu sempre volto.</span>"
+</div>
+
+Para a memória do teu silêncio depois daquela discussão boba.
+Para o som da porta do seu quarto fechando—não com raiva, mas com cansaço.
+Para o eco das palavras que não disse, dos abraços que não dei.
+
+A culpa é um <span title="sim, a referência é aquela mesma" style="border-bottom: 1px dashed var(--cor-citacao); cursor: help;">animatrônico</span> no escuro da minha mente.
+Sempre acorda na mesma hora.
+Senta na beira da cama e repete: "Você poderia ter feito diferente."
+
+E eu poderia.
+Eu deveria.
+            </div>
+        </div>
+
+        <!-- Página 5 -->
+        <div class="pagina" id="pagina5">
+            <div class="data">Quando o dia clareia</div>
+            
+            <div class="conteudo">
+Não escrevo isso para me redimir.
+Escrevo porque dói guardar.
+
+Escrevo porque:
+1. Eu errei.
+2. Eu te machuquei.
+3. Eu sinto falta do seu riso verdadeiro, aquele que fazia seus olhos sumirem.
+4. Eu quero ser melhor. Não só por você. Por mim também. Mas você foi a faísca.
+
+<span class="nome-erica">Erica</span>, você merecia—merece—alguém que não apenas te ame, mas que <strong>escolha amar bem</strong>.
+Que priorize o "nós" acima do "eu".
+Que segure sua mão em qualquer fila, em qualquer lugar, com orgulho.
+
+Eu estou aprendendo. Devagar e errando. Mas aprendendo.
+            </div>
+            
+            <div class="rabisco" style="bottom: 15%; left: 10%; transform: rotate(-10deg);">
+                (crescimento dói,<br>
+                mas estagnar dói mais)
+            </div>
+        </div>
+
+        <!-- Página 6 -->
+        <div class="pagina" id="pagina6">
+            <div class="data">Última anotação (por hoje)</div>
+            
+            <div class="conteudo" style="text-align: center; padding-top: 60px;">
+Este site fica aqui.
+Como um diário aberto na internet.
+Não vai ser compartilhado em lugar nenhum.
+É só um espaço entre o meu arrependimento e o universo, com seu nome nele.
+
+<br><br>
+
+Se um dia, por algum acaso do mundo, você encontrar essas páginas...
+
+<br><br>
+
+Saiba que foi tudo verdade.
+Cada palavra.
+Cada madrugada.
+Cada "sinto muito" que respira entre as linhas.
+
+<br><br>
+
+E que, onde quer que você esteja, eu lhe desejo uma vida inteira de gentileza—a que eu não soube te dar na medida certa.
+
+<br><br><br>
+
+Com um pedido de desculpas que é maior que qualquer poesia,
+
+<br><br>
+
+<strong style="font-size: 1.8rem; font-family: var(--fonte-titulo); color: var(--cor-destaque);">
+— Alguém que está aprendendo a ter nome.
+</strong>
+            </div>
+        </div>
+
+        <!-- Controles de Navegação -->
+        <div class="controles">
+            <button class="btn-pagina" id="btnAnterior" disabled>
+                ← Página Anterior
+            </button>
+            
+            <button class="btn-pagina" id="btnProximo">
+                Próxima Página →
+            </button>
+        </div>
+        
+        <div class="indicador-pagina" id="indicadorPagina">
+            Página 1 de 6 • 🌙 Modo Noturno
+        </div>
+    </main>
+
+    <script>
+        // Configuração das páginas
+        const paginas = document.querySelectorAll('.pagina');
+        const btnAnterior = document.getElementById('btnAnterior');
+        const btnProximo = document.getElementById('btnProximo');
+        const indicadorPagina = document.getElementById('indicadorPagina');
+        const menuToggle = document.getElementById('menuToggle');
+        const menuLateral = document.getElementById('menuLateral');
+        const temaToggle = document.getElementById('temaToggle');
+        const indiceLista = document.getElementById('indice');
+        const estrelasContainer = document.getElementById('estrelas');
+        
+        let paginaAtual = 0;
+        const totalPaginas = paginas.length;
+        let modoEscuro = true;
+        
+        // Criar estrelas de fundo
+        function criarEstrelas() {
+            const quantidade = window.innerWidth < 768 ? 50 : 100;
+            
+            for (let i = 0; i < quantidade; i++) {
+                const estrela = document.createElement('div');
+                estrela.classList.add('estrela');
+                
+                const tamanho = Math.random() * 2 + 1;
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                const duracao = Math.random() * 2 + 2;
+                const atraso = Math.random() * 5;
+                
+                estrela.style.width = `${tamanho}px`;
+                estrela.style.height = `${tamanho}px`;
+                estrela.style.left = `${x}%`;
+                estrela.style.top = `${y}%`;
+                estrela.style.animationDuration = `${duracao}s`;
+                estrela.style.animationDelay = `${atraso}s`;
+                estrela.style.opacity = Math.random() * 0.5 + 0.3;
+                
+                estrelasContainer.appendChild(estrela);
+            }
+        }
+        
+        // Títulos para o índice
+        const titulosPaginas = [
+            "A Entrada (3h17)",
+            "O Menino e o Monstro",
+            "Retratos em Guardanapo",
+            "Horário da Culpa",
+            "Sementes de Mudança",
+            "Não é um Adeus"
+        ];
+        
+        // Inicializar índice
+        titulosPaginas.forEach((titulo, index) => {
+            const li = document.createElement('li');
+            li.textContent = `${index + 1}. ${titulo}`;
+            li.dataset.pagina = index;
+            li.addEventListener('click', () => {
+                irParaPagina(index);
+                menuLateral.classList.remove('aberto');
+            });
+            indiceLista.appendChild(li);
+        });
+        
+        // Função para atualizar a página exibida
+        function atualizarPagina() {
+            // Esconder todas as páginas
+            paginas.forEach(pagina => {
+                pagina.classList.remove('ativa');
+            });
+            
+            // Mostrar página atual
+            paginas[paginaAtual].classList.add('ativa');
+            
+            // Atualizar controles
+            btnAnterior.disabled = paginaAtual === 0;
+            btnProximo.disabled = paginaAtual === totalPaginas - 1;
+            
+            // Atualizar indicador
+            indicadorPagina.textContent = `Página ${paginaAtual + 1} de ${totalPaginas} • ${modoEscuro ? '🌙 Modo Noturno' : '☀️ Modo Claro'}`;
+            
+            // Atualizar item ativo no índice
+            document.querySelectorAll('#indice li').forEach((li, index) => {
+                li.classList.toggle('ativo', index === paginaAtual);
+            });
+            
+            // Rolagem suave para o topo da página
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Função para ir para uma página específica
+        function irParaPagina(numero) {
+            if (numero >= 0 && numero < totalPaginas) {
+                paginaAtual = numero;
+                atualizarPagina();
+            }
+        }
+        
+        // Função para alternar entre tema escuro e claro
+        function alternarTema() {
+            modoEscuro = !modoEscuro;
+            
+            if (!modoEscuro) {
+                // Modo claro
+                document.documentElement.style.setProperty('--cor-fundo', '#f5f5f5');
+                document.documentElement.style.setProperty('--cor-papel', '#ffffff');
+                document.documentElement.style.setProperty('--cor-texto', '#333333');
+                document.documentElement.style.setProperty('--cor-texto-suave', '#666666');
+                document.documentElement.style.setProperty('--cor-destaque', '#8b4513');
+                document.documentElement.style.setProperty('--cor-destaque-suave', '#a5672f');
+                document.documentElement.style.setProperty('--cor-borda', '#dddddd');
+                document.documentElement.style.setProperty('--cor-cafe', '#5d4037');
+                document.documentElement.style.setProperty('--cor-citacao', '#8b7355');
+                document.documentElement.style.setProperty('--cor-hover', 'rgba(0, 0, 0, 0.05)');
+                document.documentElement.style.setProperty('--cor-sombra', 'rgba(0, 0, 0, 0.1)');
+                document.body.style.backgroundImage = `
+                    radial-gradient(circle at 10% 20%, rgba(139, 115, 85, 0.05) 0%, transparent 20%),
+                    radial-gradient(circle at 90% 80%, rgba(93, 64, 55, 0.05) 0%, transparent 20%)
+                `;
+                temaToggle.textContent = '☀️';
+                temaToggle.title = 'Alternar para modo escuro';
+                estrelasContainer.style.opacity = '0.1';
+            } else {
+                // Modo escuro (padrão)
+                document.documentElement.style.setProperty('--cor-fundo', '#0f0f0f');
+                document.documentElement.style.setProperty('--cor-papel', '#1a1a1a');
+                document.documentElement.style.setProperty('--cor-texto', '#e0e0e0');
+                document.documentElement.style.setProperty('--cor-texto-suave', '#b0b0b0');
+                document.documentElement.style.setProperty('--cor-destaque', '#8b4513');
+                document.documentElement.style.setProperty('--cor-destaque-suave', '#a5672f');
+                document.documentElement.style.setProperty('--cor-borda', '#333333');
+                document.documentElement.style.setProperty('--cor-cafe', '#5d4037');
+                document.documentElement.style.setProperty('--cor-citacao', '#8b7355');
+                document.documentElement.style.setProperty('--cor-hover', 'rgba(255, 255, 255, 0.05)');
+                document.documentElement.style.setProperty('--cor-sombra', 'rgba(0, 0, 0, 0.5)');
+                document.body.style.backgroundImage = `
+                    radial-gradient(circle at 10% 20%, rgba(139, 115, 85, 0.03) 0%, transparent 20%),
+                    radial-gradient(circle at 90% 80%, rgba(93, 64, 55, 0.03) 0%, transparent 20%),
+                    linear-gradient(to bottom, transparent 95%, rgba(139, 115, 85, 0.02) 100%)
+                `;
+                temaToggle.textContent = '🌙';
+                temaToggle.title = 'Alternar para modo claro';
+                estrelasContainer.style.opacity = '1';
+            }
+            
+            atualizarPagina();
+        }
+        
+        // Event listeners para botões
+        btnAnterior.addEventListener('click', () => {
+            if (paginaAtual > 0) {
+                paginaAtual--;
+                atualizarPagina();
+                tocarSomPagina();
+            }
+        });
+        
+        btnProximo.addEventListener('click', () => {
+            if (paginaAtual < totalPaginas - 1) {
+                paginaAtual++;
+                atualizarPagina();
+                tocarSomPagina();
+            }
+        });
+        
+        // Menu toggle
+        menuToggle.addEventListener('click', () => {
+            menuLateral.classList.toggle('aberto');
+            tocarSomMenu();
+        });
+        
+        // Tema toggle
+        temaToggle.addEventListener('click', alternarTema);
+        
+        // Fechar menu ao clicar fora (em telas pequenas)
+        document.addEventListener('click', (event) => {
+            if (window.innerWidth <= 768 && 
+                !menuLateral.contains(event.target) && 
+                !menuToggle.contains(event.target) &&
+                menuLateral.classList.contains('aberto')) {
+                menuLateral.classList.remove('aberto');
+            }
+        });
+        
+        // Navegação por teclado
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowLeft' && paginaAtual > 0) {
+                paginaAtual--;
+                atualizarPagina();
+                tocarSomPagina();
+            } else if (event.key === 'ArrowRight' && paginaAtual < totalPaginas - 1) {
+                paginaAtual++;
+                atualizarPagina();
+                tocarSomPagina();
+            } else if (event.key === 'Escape' && menuLateral.classList.contains('aberto')) {
+                menuLateral.classList.remove('aberto');
+            } else if (event.key === 't' || event.key === 'T') {
+                alternarTema();
+            }
+        });
+        
+        // Efeitos sonoros
+        function tocarSomPagina() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(modoEscuro ? 180 : 220, audioContext.currentTime);
+                gainNode.gain.setValueAtTime(0.08, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.4);
+                
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + 0.4);
+            } catch (e) {
+                // Som não suportado, continuar sem
+            }
+        }
+        
+        function tocarSomMenu() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.type = 'triangle';
+                oscillator.frequency.setValueAtTime(120, audioContext.currentTime);
+                gainNode.gain.setValueAtTime(0.05, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.3);
+                
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + 0.3);
+            } catch (e) {
+                // Som não suportado
+            }
+        }
+        
+        // Efeito hover especial para o nome Erica
+        document.addEventListener('mouseover', function(event) {
+            if (event.target.classList.contains('nome-erica')) {
+                event.target.style.transform = 'scale(1.05)';
+                event.target.style.color = 'var(--cor-destaque-suave)';
+            }
+        });
+        
+        document.addEventListener('mouseout', function(event) {
+            if (event.target.classList.contains('nome-erica')) {
+                event.target.style.transform = 'scale(1)';
+                event.target.style.color = '';
+            }
+        });
+        
+        // Efeito de digitação para a primeira página
+        function simularDigitacao() {
+            const textos = document.querySelectorAll('.conteudo');
+            textos[0].style.opacity = '0';
+            
+            setTimeout(() => {
+                textos[0].style.transition = 'opacity 1.5s ease';
+                textos[0].style.opacity = '1';
+            }, 800);
+        }
+        
+        // Inicializar
+        window.addEventListener('DOMContentLoaded', () => {
+            criarEstrelas();
+            atualizarPagina();
+            simularDigitacao();
+            
+            // Efeito de brilho nas bordas do caderno
+            const caderno = document.querySelector('.caderno');
+            caderno.addEventListener('mousemove', (e) => {
+                const rect = caderno.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const glowX = (x - centerX) / centerX;
+                const glowY = (y - centerY) / centerY;
+                
+                caderno.style.boxShadow = `
+                    0 0 60px var(--cor-sombra),
+                    0 0 0 1px rgba(139, 115, 85, 0.1),
+                    inset 0 0 100px rgba(0, 0, 0, 0.3),
+                    ${glowX * 10}px ${glowY * 10}px 30px rgba(139, 115, 85, 0.05)
+                `;
+            });
+            
+            caderno.addEventListener('mouseleave', () => {
+                caderno.style.boxShadow = `
+                    0 0 60px var(--cor-sombra),
+                    0 0 0 1px rgba(139, 115, 85, 0.1),
+                    inset 0 0 100px rgba(0, 0, 0, 0.3)
+                `;
+            });
+        });
+        
+        // Redimensionar estrelas quando a janela for redimensionada
+        window.addEventListener('resize', () => {
+            estrelasContainer.innerHTML = '';
+            criarEstrelas();
+        });
+    </script>
+</body>
+</html>
